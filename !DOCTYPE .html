@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2회차 • 영상편집</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+  body { 
+    font-family: 'Roboto', sans-serif; 
+    margin:0; padding:0; 
+    background:#f9f9f9; 
+    color:#333; 
+    line-height:1.8; 
+  }
+
+  header { 
+    background: linear-gradient(135deg, #222, #444); 
+    color:#fff; 
+    padding:80px 20px; 
+    text-align:center; 
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  }
+  header h1 { 
+    margin:0; 
+    font-size:3em; 
+    color:#ffdf70; 
+    text-shadow:1px 1px 3px #000;
+  }
+  .header-subtitle {
+    margin-top:15px; 
+    font-size:1.3em; 
+    color:#ddd;
+  }
+  .header-style {
+    margin-top:15px;
+    font-size:1.2em;
+    color:#ffcc66;
+  }
+
+  section { 
+    padding:40px 20px; 
+    max-width:900px; 
+    margin:0 auto; 
+    text-align:center; 
+  }
+
+  h2 { 
+    border-bottom:2px solid #222; 
+    padding-bottom:8px; 
+    margin-top:60px; 
+    margin-bottom:30px; 
+    font-size:1.8em; 
+    color:#1f1f1f; 
+    opacity:0; 
+    transform:translateY(20px); 
+    transition: all 0.8s ease-out;
+  }
+
+  p { 
+    margin:15px 0; 
+    font-size:1.2em; 
+    font-weight:600;
+    opacity:0; 
+    transform:translateY(20px); 
+    transition: all 0.8s ease-out; 
+  }
+
+  /* 버튼 */
+  .button { 
+    display:inline-block; 
+    padding:18px 35px; 
+    font-size:1.2em; 
+    background:#222; 
+    color:#fff; 
+    text-decoration:none; 
+    border-radius:8px; 
+    margin-top:20px; 
+    cursor:pointer; 
+    transition:0.3s; 
+    font-weight:bold;
+    position: relative;
+  }
+  .button:hover { 
+    background:#ff6347; 
+  }
+  .button::after {
+    content: "▼";
+    display: block;
+    font-size: 1.2em;
+    margin-top: 10px;
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(5px); }
+  }
+
+  /* 포트폴리오 */
+  .portfolio-group {
+    display:none;
+    margin-top:20px;
+  }
+  .portfolio-group h3 {
+    margin-bottom:10px;
+    font-size:1.4em;
+    color:#444;
+  }
+  .portfolio-group video {
+    width:100%;
+    max-width:480px; 
+    border-radius:5px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+    margin-bottom:15px;
+  }
+
+  /* fade-in */
+  .visible { 
+    opacity:1 !important; 
+    transform:translateY(0) !important; 
+  }
+
+  /* 사용 프로그램 */
+  .program-list { 
+    display:flex; 
+    flex-direction:column; 
+    justify-content:center; 
+    gap:20px; 
+    align-items:center; 
+    margin-top:20px;
+    opacity:0; 
+    transform:translateY(20px); 
+    transition: all 0.8s ease-out;
+  }
+  .program-item { 
+    font-size:1.5em; 
+    display:flex; 
+    align-items:center; 
+    gap:15px; 
+  }
+  .program-item img { 
+    height:1.5em; 
+    width:auto;
+  }
+
+  /* 경력 아이콘 */
+  .career-icons {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center; /* 가운데 배치 */
+    gap:20px;
+    margin-top:15px;
+    opacity:0;
+    transform:translateY(20px);
+    transition: all 0.8s ease-out;
+  }
+  .career-item {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.5em;
+  }
+  .career-item img {
+    height:1.5em;
+    width:auto;
+  }
+
+</style>
+<script>
+  function showPortfolio() {
+    const groups = document.querySelectorAll('.portfolio-group');
+    groups.forEach(group => {
+      if(group.style.display === 'none' || group.style.display === '') {
+        group.style.display = 'block';
+        const videos = group.querySelectorAll('video');
+        videos.forEach((video, index) => {
+          setTimeout(() => {
+            video.style.opacity = 1;
+            video.style.transform = 'translateY(0)';
+          }, index * 300);
+        });
+      } else {
+        group.style.display = 'none';
+        group.querySelectorAll('video').forEach(video => {
+          video.style.opacity = 0;
+          video.style.transform = 'translateY(20px)';
+        });
+      }
+    });
+  }
+
+  function handleFadeIn() {
+    const elements = document.querySelectorAll('section h2, section p, section ol, .program-list, .career-icons');
+    const triggerBottom = window.innerHeight * 0.9;
+    elements.forEach(el => {
+      const elTop = el.getBoundingClientRect().top;
+      if(elTop < triggerBottom) el.classList.add('visible');
+    });
+  }
+
+  window.addEventListener('scroll', handleFadeIn);
+  window.addEventListener('load', handleFadeIn);
+</script>
+</head>
+<body>
+
+<header>
+  <h1>2회차 • 영상편집</h1>
+  <p class="header-subtitle">사용 프로그램: Premiere Pro, After Effects, Photoshop</p>
+  <p class="header-style">빠른 컷 편집 / 섬세한 색보정 / 몰입감 있는 효과</p>
+</header>
+
+<section>
+  <h2>[소개]</h2>
+  <p style="font-size:1.4em; font-weight:bold;">닉네임: 2회차</p>
+  <p style="font-size:1.4em; font-weight:bold;">성별: 남성</p>
+
+  <h2>[경력]</h2>
+  <div class="career-icons">
+    <div class="career-item"><img src="2년차 편집자.png" alt="2년차 편집자">2년차 편집자</div>
+    <div class="career-item"><img src="요시요 아카데미.png" alt="요시요 아카데미">요시요 아카데미 3기 수료생</div>
+  </div>
+</section>
+
+<section>
+  <h2>[사용 프로그램]</h2>
+  <div class="program-list">
+    <div class="program-item"><img src="Premiere Pro.png" alt="Premiere Pro">Premiere Pro</div>
+    <div class="program-item"><img src="After Effects.png" alt="After Effects">After Effects</div>
+    <div class="program-item"><img src="Photoshop.png" alt="Photoshop">Photoshop</div>
+  </div>
+</section>
+
+<section>
+  <h2>[포트폴리오]</h2>
+  <button class="button" onclick="showPortfolio()">포트폴리오 보러 가기</button>
+
+  <div class="portfolio-group" style="display:none;">
+    <h3>탬탬버린 포폴</h3>
+    <video src="탬탬버린 구스구스덕.mp4" controls></video>
+    <video src="탬탬버린 쌀멋서버.mp4" controls></video>
+  </div>
+
+  <div class="portfolio-group" style="display:none;">
+    <h3>에델 유스티나 포폴</h3>
+    <video src="에델 림버스컴퍼니.mp4" controls></video>
+  </div>
+
+  <div class="portfolio-group" style="display:none;">
+    <h3>기타 포폴</h3>
+    <video src="최강의 동물은 누구인가.mp4" controls></video>
+  </div>
+</section>
+
+<section>
+  <h2>[가격]</h2>
+  <p>편집점 O: 분당 1.0</p>
+  <p>편집점 X: 분당 1.3</p>
+  <p>수정 2회 (Free)</p>
+  <p>작업 시작 후 3-4일 내 편집본 전달</p>
+  <p>(원본 영상과 영상에 들어갔으면 하는 소스, 효과, 이미지 파일은 미리 준비해주시면 감사드립니다)</p>
+
+  <h2>[작업 순서]</h2>
+  <p>문의 및 입금</p>
+  <p>영상 관련 미팅</p>
+  <p>컷 편집</p>
+  <p>첫 편집</p>
+  <p>1차 컨펌</p>
+  <p>수정 및 효과</p>
+  <p>2차 컨펌</p>
+  <p>전달</p>
+
+  <h2>[환불 정책]</h2>
+  <p>작업 시작 전: 100%</p>
+  <p>컷 편집이 끝난 경우: 40%</p>
+  <p>작업 종료: 0%</p>
+
+  <h2>[연락처]</h2>
+  <p>Discord: _2hc_ *권장</p>
+  <p>Gmail: 2hhlck@gmail.com</p>
+</section>
+
+</body>
+</html>
+
